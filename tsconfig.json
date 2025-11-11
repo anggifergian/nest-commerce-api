@@ -18,7 +18,8 @@
         "strictBindCallApply": false,
         "noFallthroughCasesInSwitch": false,
         "paths": {
-            "@customTypes/*": ["src/types/*"]
+            "@customTypes/*": ["src/types/*"],
+            "@modules/*": ["src/modules/*"]
         }
     }
 }
