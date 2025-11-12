@@ -19,7 +19,8 @@
         "noFallthroughCasesInSwitch": false,
         "paths": {
             "@customTypes/*": ["src/types/*"],
-            "@modules/*": ["src/modules/*"]
+            "@modules/*": ["src/modules/*"],
+            "@shared/*": ["src/shared/*"],
         }
     }
 }
