@@ -97,8 +97,8 @@ model Stock {
   reservedQuantity  Int      @default(0)
   updatedAt         DateTime @updatedAt
 
-  ProductVariant ProductVariant @relation(fields: [productVariantId], references: [id])
-  Warehouse      Warehouse      @relation(fields: [warehouseId], references: [id])
+  variant   ProductVariant @relation(fields: [productVariantId], references: [id])
+  warehouse Warehouse      @relation(fields: [warehouseId], references: [id])
 
   @@map("stocks")
 }
@@ -115,9 +115,9 @@ model StockMovement {
   performedBy      String?                @db.Uuid
   createdAt        DateTime               @default(now())
 
-  ProductVariant ProductVariant @relation(fields: [productVariantId], references: [id])
-  Warehouse      Warehouse      @relation(fields: [warehouseId], references: [id])
-  User           User?          @relation(fields: [performedBy], references: [id])
+  variant   ProductVariant @relation(fields: [productVariantId], references: [id])
+  warehouse Warehouse      @relation(fields: [warehouseId], references: [id])
+  user      User?          @relation(fields: [performedBy], references: [id])
 
   @@map("stock_movements")
 }
@@ -131,7 +131,7 @@ model Product {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  Variants ProductVariant[]
+  variants ProductVariant[]
 
   @@map("products")
 }
@@ -149,7 +149,7 @@ model ProductVariant {
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
-  Product        Product         @relation(fields: [productId], references: [id])
+  product        Product         @relation(fields: [productId], references: [id])
   OrderItems     OrderItem[]
   Stocks         Stock[]
   StockMovements StockMovement[]
