@@ -142,6 +142,7 @@ model ProductVariant {
   sku        String   @unique
   name       String
   price      Decimal  @db.Decimal(10, 2)
+  uom        String   @default("pcs")
   weight     Int // in grams
   totalSold  Int      @default(0) // cached
   attributes Json?
