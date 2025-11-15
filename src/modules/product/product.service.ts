@@ -1,8 +1,8 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 
 import { PrismaService } from '@shared/db/prisma.service';
-import { CreateProductDto } from './dto/create-product.dto';
-import { UpdateProductDto } from './dto/update-product.dto';
+import { CreateProductDto } from '../../application/product/dto/create-product.dto';
+import { UpdateProductDto } from '../../application/product/dto/update-product.dto';
 
 @Injectable()
 export class ProductService {
