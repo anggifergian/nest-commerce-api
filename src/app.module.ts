@@ -12,11 +12,13 @@ import { ProductModule } from '@infrastructure/product/product.module';
 import { StockModule } from '@infrastructure/stock/stock.module';
 import { StockMovementModule } from '@infrastructure/stock-movement/stock-movement.module';
 import { ProductVariantModule } from '@infrastructure/product-variant/product-variant.module';
+import { AuthModule } from '@infrastructure/auth/auth.module';
 
 @Module({
     imports: [
         CommonModule,
         UserModule,
+        AuthModule,
         AddressModule,
         WarehouseModule,
         ProductModule,
