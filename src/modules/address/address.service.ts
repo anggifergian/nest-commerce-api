@@ -4,7 +4,7 @@ import {
     NotFoundException,
 } from '@nestjs/common';
 import { PrismaService } from '@shared/db/prisma.service';
-import { CreateAddressDto } from './dto/create-address.dto';
+import { CreateAddressDto } from '../../application/address/dto/create-address.dto';
 
 @Injectable()
 export class AddressService {
