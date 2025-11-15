@@ -1,4 +1,5 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
+import * as bcrypt from 'bcrypt';
 
 import { IApiResponse } from '@customTypes/common/api-response.interface';
 import { IUseCase } from '@customTypes/common/use-case.interface';
@@ -21,7 +22,15 @@ export class CreateUserUseCase
             const existing = await this.userRepo.findByEmail(input.email, tx);
             if (existing) throw new BadRequestException('Email already taken');
 
-            const user = await this.userRepo.create(input);
+            let hashedPassword = '';
+            if (input.password) {
+                hashedPassword = await bcrypt.hash(input.password, 10);
+            }
+
+            const user = await this.userRepo.create({
+                ...input,
+                password: hashedPassword,
+            });
 
             return {
                 message: 'Create user success',

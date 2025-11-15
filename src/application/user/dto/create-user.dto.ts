@@ -29,6 +29,11 @@ export class CreateUserDto {
     @IsString()
     @MaxLength(20)
     phone?: string;
+
+    @IsOptional()
+    @IsString()
+    @MaxLength(255)
+    password?: string;
 }
 
 export class CreateUserBulkDto {
