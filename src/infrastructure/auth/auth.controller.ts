@@ -1,7 +1,7 @@
 import { Controller, HttpCode, Post, Request, UseGuards } from '@nestjs/common';
 import { Request as ExpressReq } from 'express';
 
-import { PassportLocalGuard } from './passport-local.guard';
+import { PassportLocalGuard } from './guards/passport-local.guard';
 
 @Controller('auth')
 export class AuthController {
