@@ -71,6 +71,18 @@ export class StockRepository {
         return this.prisma.stock.findMany({
             where: {
                 warehouseId,
+                ...(query.search && {
+                    OR: [
+                        {
+                            variant: {
+                                name: {
+                                    contains: query.search,
+                                    mode: 'insensitive',
+                                },
+                            },
+                        },
+                    ],
+                }),
             },
             select: {
                 id: true,
