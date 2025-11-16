@@ -1,4 +1,4 @@
-import { BadRequestException } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { MovementType } from '@customTypes/stock/stock.type';
 
 import { StockAdjustmentStrategy } from '@domain/stock/strategies/stock-adjustment.strategy';
@@ -9,6 +9,7 @@ import { StockReleaseStrategy } from '@domain/stock/strategies/stock-release.str
 import { StockReturnStrategy } from '@domain/stock/strategies/stock-return.strategy';
 import { IStockUpdateStrategy } from '@domain/stock/interfaces/stock-update-strategy.type';
 
+@Injectable()
 export class StockUpdateStrategyFactory {
     constructor(
         private readonly stockReserveStrategy: StockReserveStrategy,
