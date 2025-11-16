@@ -7,7 +7,7 @@ import { AuthLoginDto } from '../dto/auth-login.dto';
 import { UserRepository } from '@infrastructure/user/user.repository';
 
 @Injectable()
-export class AuthLoginUseCase
+export class ValidateEmailAndPasswordUseCase
     implements IUseCase<AuthLoginDto, { id: string }>
 {
     constructor(private userRepo: UserRepository) {}

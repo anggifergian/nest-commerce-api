@@ -2,11 +2,13 @@ import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { Strategy } from 'passport-local';
 
-import { AuthLoginUseCase } from '@application/auth/use-cases/auth-login.use-case';
+import { ValidateEmailAndPasswordUseCase } from '@application/auth/use-cases/validate-email-and-password.use-case';
 
 @Injectable()
 export class PassportLocalStrategy extends PassportStrategy(Strategy) {
-    constructor(private authLoginUseCase: AuthLoginUseCase) {
+    constructor(
+        private validateEmailAndPasswordUseCase: ValidateEmailAndPasswordUseCase,
+    ) {
         super({
             usernameField: 'email',
             passwordField: 'password',
@@ -14,7 +16,10 @@ export class PassportLocalStrategy extends PassportStrategy(Strategy) {
     }
 
     async validate(email: string, password: string): Promise<any> {
-        const user = await this.authLoginUseCase.execute({ email, password });
+        const user = await this.validateEmailAndPasswordUseCase.execute({
+            email,
+            password,
+        });
         if (!user) throw new UnauthorizedException('Invalid credentials');
         return user;
     }
