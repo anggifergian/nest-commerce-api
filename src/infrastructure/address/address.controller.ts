@@ -7,7 +7,10 @@ import {
     Patch,
     Post,
     Query,
+    UseGuards,
 } from '@nestjs/common';
+
+import { PassportJwtGuard } from '@infrastructure/auth/guards/passport-jwt.guard';
 
 import { QueryAddressDto } from '@application/address/dto/query-address.dto';
 import { CreateAddressDto } from '@application/address/dto/create-address.dto';
@@ -17,6 +20,7 @@ import { GetLazyAddressUseCase } from '@application/address/use-cases/get-lazy-a
 import { CreateAddressUseCase } from '@application/address/use-cases/create-address.use-case';
 import { UpdateAddressUseCase } from '@application/address/use-cases/update-address.use-case';
 
+@UseGuards(PassportJwtGuard)
 @Controller('addresses')
 export class AddressController {
     constructor(

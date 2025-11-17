@@ -7,7 +7,10 @@ import {
     Patch,
     Post,
     Query,
+    UseGuards,
 } from '@nestjs/common';
+
+import { PassportJwtGuard } from '@infrastructure/auth/guards/passport-jwt.guard';
 
 import { QueryProductDto } from '@application/product/dto/query-product.dto';
 import { CreateProductDto } from '@application/product/dto/create-product.dto';
@@ -17,6 +20,7 @@ import { GetLazyProductUseCase } from '@application/product/use-cases/get-lazy-p
 import { CreateProductUseCase } from '@application/product/use-cases/create-product.use-case';
 import { UpdateProductUseCase } from '@application/product/use-cases/update-product.use-case';
 
+@UseGuards(PassportJwtGuard)
 @Controller('products')
 export class ProductController {
     constructor(
