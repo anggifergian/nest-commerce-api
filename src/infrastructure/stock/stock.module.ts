@@ -2,7 +2,6 @@ import { BullModule } from '@nestjs/bullmq';
 import { Module } from '@nestjs/common';
 
 import { StockUpdateStrategyModule } from './stock-update-strategy.module';
-import { PassportJwtStrategy } from '@infrastructure/auth/strategies/passport-jwt.strategy';
 import { BulkUpdateStockUseCase } from '@application/bulk/use-cases/bulk-update-stock.use-case';
 import { StockMovementDtoFactory } from '@application/stock-movement/factories/stock-movement.factory';
 import { CreateStockUseCase } from '@application/stock/use-cases/create-stock.use-case';
@@ -24,7 +23,6 @@ import { WarehouseRepository } from '@infrastructure/warehouse/warehouse.reposit
         StockUpdateStrategyModule,
     ],
     providers: [
-        PassportJwtStrategy,
         BulkStockQueue,
         BulkStockConsumer,
 

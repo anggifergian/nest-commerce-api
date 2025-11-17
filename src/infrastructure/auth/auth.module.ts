@@ -5,6 +5,7 @@ import { JwtModule } from '@nestjs/jwt';
 import { AuthController } from './auth.controller';
 import { AuthRepository } from './auth.repository';
 import { PassportLocalStrategy } from './strategies/passport-local.strategy';
+import { PassportJwtStrategy } from './strategies/passport-jwt.strategy';
 
 import { GenerateAuthTokenUseCase } from '@application/auth/use-cases/generate-auth-token.use-case';
 import { ValidateEmailAndPasswordUseCase } from '@application/auth/use-cases/validate-email-and-password.use-case';
@@ -26,6 +27,7 @@ import { UserRepository } from '@infrastructure/user/user.repository';
         AuthRepository,
         UserRepository,
         PassportLocalStrategy,
+        PassportJwtStrategy,
 
         ValidateEmailAndPasswordUseCase,
         GenerateAuthTokenUseCase,
