@@ -81,7 +81,7 @@ model Warehouse {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  Stocks         Stock[]
+  stocks         Stock[]
   Shipments      OrderShipment[]
   Addresses      Address[]
   StockMovements StockMovement[]
