@@ -21,7 +21,7 @@ import { IApiResponse } from '@customTypes/common/api-response.interface';
 
 @Injectable()
 export class CreateStockUseCase
-    implements IUseCase<CreateStockDto, IApiResponse<any>>
+    implements IUseCase<CreateStockDto & { userId: string }, IApiResponse<any>>
 {
     constructor(
         private prisma: PrismaService, // Use case should not know about Prisma.
@@ -32,7 +32,7 @@ export class CreateStockUseCase
         private stockMovementFactory: StockMovementDtoFactory,
     ) {}
 
-    execute(data: CreateStockDto) {
+    execute(data: CreateStockDto & { userId: string }) {
         return this.prisma.$transaction(async (tx) => {
             const { productVariantId, warehouseId, quantity } = data;
 
@@ -75,6 +75,7 @@ export class CreateStockUseCase
                     referenceType: data.referenceId
                         ? MovementReferenceType.PURCHASE
                         : MovementReferenceType.MANUAL_ADJUSTMENT,
+                    performedBy: data.userId,
                 });
 
                 await this.stockMovementRepo.record(

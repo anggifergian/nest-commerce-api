@@ -12,7 +12,11 @@ import { StockRepository } from '@infrastructure/stock/stock.repository';
 
 @Injectable()
 export class UpdateStockUseCase
-    implements IUseCase<UpdateStockDto & { id: string }, IApiResponse<any>>
+    implements
+        IUseCase<
+            UpdateStockDto & { id: string; userId: string },
+            IApiResponse<any>
+        >
 {
     constructor(
         private prisma: PrismaService,
@@ -22,7 +26,7 @@ export class UpdateStockUseCase
         private stockStrategyFactory: StockUpdateStrategyFactory,
     ) {}
 
-    async execute(data: UpdateStockDto & { id: string }) {
+    async execute(data: UpdateStockDto & { id: string; userId: string }) {
         return this.prisma.$transaction(async (tx) => {
             const stock = await this.stockRepo.findById(data.id, tx);
             if (!stock) throw new BadRequestException('Stock not found.');
@@ -34,7 +38,7 @@ export class UpdateStockUseCase
                 referenceId: data.referenceId,
                 referenceType: data.referenceType,
                 notes: data.notes ?? '',
-                performedBy: '33add553-e0cc-441e-9320-1de69bc32258', //must be UUID otherwise error
+                performedBy: data.userId,
             });
 
             const strategy = this.stockStrategyFactory.getStrategy(data.type);
