@@ -3,6 +3,7 @@ import {
     ArrayMinSize,
     IsArray,
     IsInt,
+    IsNotEmpty,
     IsOptional,
     IsString,
     IsUUID,
@@ -29,4 +30,8 @@ export class BulkStockUpdateDto {
     @ValidateNested({ each: true })
     @Type(() => StockUpdateItemDto)
     updates: StockUpdateItemDto[];
+
+    @IsNotEmpty()
+    @IsUUID()
+    warehouseId: string;
 }

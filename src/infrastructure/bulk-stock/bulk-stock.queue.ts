@@ -14,14 +14,10 @@ export class BulkStockQueue {
         private readonly stockBulkQueue: Queue,
     ) {}
 
-    async enqueueBulkUpdate(
-        userId: string,
-        warehouseId: string,
-        dto: BulkStockUpdateDto,
-    ) {
+    async enqueueBulkUpdate(userId: string, dto: BulkStockUpdateDto) {
         const jobData: StockBulkUpdatePayload = {
             userId,
-            warehouseId,
+            warehouseId: dto.warehouseId,
             updates: dto.updates,
         };
 

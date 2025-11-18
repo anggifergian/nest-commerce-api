@@ -69,13 +69,7 @@ export class StockController {
         @Body() body: BulkStockUpdateDto,
     ) {
         const token = req.user as AuthJwtToken;
-        const warehouseId = 'b420ac0b-592c-470d-9893-c9cef099b73e';
-
-        await this.stockBulkQueue.enqueueBulkUpdate(
-            token.user_id,
-            warehouseId,
-            body,
-        );
+        await this.stockBulkQueue.enqueueBulkUpdate(token.user_id, body);
 
         return { message: 'success' };
     }
