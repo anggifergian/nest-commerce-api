@@ -29,6 +29,21 @@ export class ProductVariantRepository {
         return db.productVariant.findUnique({ where: { id } });
     }
 
+    findByIdForOrder(id: string, tx?: Prisma.TransactionClient) {
+        const db = tx ?? this.prisma;
+        return db.productVariant.findUnique({
+            where: { id },
+            select: {
+                id: true,
+                productId: true,
+                sku: true,
+                name: true,
+                price: true,
+                weight: true,
+            },
+        });
+    }
+
     findBySku(sku: string, tx?: Prisma.TransactionClient) {
         const db = tx ?? this.prisma;
         return db.productVariant.findUnique({ where: { sku } });
