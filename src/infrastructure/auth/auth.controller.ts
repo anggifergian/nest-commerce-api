@@ -12,7 +12,10 @@ export class AuthController {
     @UseGuards(PassportLocalGuard)
     @Post('login')
     login(@Request() req: ExpressReq) {
-        const user = req.user! as { id: string };
-        return this.generateAuthTokenUseCase.execute({ id: user['id'] });
+        const user = req.user! as { id: string; email: string };
+        return this.generateAuthTokenUseCase.execute({
+            id: user['id'],
+            email: user['email'],
+        });
     }
 }

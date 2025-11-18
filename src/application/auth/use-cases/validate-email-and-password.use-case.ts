@@ -8,11 +8,11 @@ import { UserRepository } from '@infrastructure/user/user.repository';
 
 @Injectable()
 export class ValidateEmailAndPasswordUseCase
-    implements IUseCase<AuthLoginDto, { id: string }>
+    implements IUseCase<AuthLoginDto, { id: string; email: string }>
 {
     constructor(private userRepo: UserRepository) {}
 
-    async execute(input: AuthLoginDto): Promise<{ id: string }> {
+    async execute(input: AuthLoginDto): Promise<{ id: string; email: string }> {
         const user = await this.userRepo.findByEmail(input.email);
         if (!user) throw new UnauthorizedException('Account not found.');
 
@@ -24,6 +24,6 @@ export class ValidateEmailAndPasswordUseCase
         const isMatch = await bcrypt.compare(input.password, user.password);
         if (!isMatch) throw new UnauthorizedException('Invalid credentials.');
 
-        return { id: user.id };
+        return { id: user.id, email: user.email };
     }
 }
