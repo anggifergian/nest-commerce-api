@@ -8,6 +8,7 @@ import {
 import { CreateStockMovementDto } from '@application/stock-movement/dto/create-stock-movement.dto';
 import { PrismaService } from '@shared/db/prisma.service';
 import { QueryStockMovementDto } from '@application/stock-movement/dto/query-stock-movement.dto';
+import { QueryDetailStockMovementDto as QueryStockMovementByProductVariantDto } from '@application/stock-movement/dto/query-detail-stock-movement.dto';
 
 @Injectable()
 export class StockMovementRepository {
@@ -108,6 +109,80 @@ export class StockMovementRepository {
             orderBy: { createdAt: 'desc' },
             skip: offset,
             take: limit,
+        });
+    }
+
+    findAllByProductVariantId(
+        productVariantId: string,
+        query: QueryStockMovementByProductVariantDto,
+    ) {
+        const limit = Math.max(1, Math.floor(Number(query.limit) || 20));
+        const offset = Math.max(0, Math.floor(Number(query.offset) || 0));
+
+        return this.prisma.stockMovement.findMany({
+            orderBy: { createdAt: 'desc' },
+            skip: offset,
+            take: limit,
+            where: {
+                productVariantId,
+                ...(query.reference && {
+                    referenceId: {
+                        contains: query.reference,
+                        mode: 'insensitive',
+                    },
+                }),
+            },
+            select: {
+                id: true,
+                type: true,
+                quantity: true,
+                referenceId: true,
+                referenceType: true,
+                createdAt: true,
+                warehouse: {
+                    select: {
+                        code: true,
+                        name: true,
+                    },
+                },
+            },
+        });
+    }
+
+    findAllByWarehouseId(
+        warehouseId: string,
+        query: QueryStockMovementByProductVariantDto,
+    ) {
+        const limit = Math.max(1, Math.floor(Number(query.limit) || 20));
+        const offset = Math.max(0, Math.floor(Number(query.offset) || 0));
+
+        return this.prisma.stockMovement.findMany({
+            orderBy: { createdAt: 'desc' },
+            skip: offset,
+            take: limit,
+            where: {
+                warehouseId,
+                ...(query.reference && {
+                    referenceId: {
+                        contains: query.reference,
+                        mode: 'insensitive',
+                    },
+                }),
+            },
+            select: {
+                id: true,
+                type: true,
+                quantity: true,
+                referenceId: true,
+                referenceType: true,
+                createdAt: true,
+                variant: {
+                    select: {
+                        sku: true,
+                        name: true,
+                    },
+                },
+            },
         });
     }
 }
