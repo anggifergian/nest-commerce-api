@@ -1,0 +1,9 @@
+export enum WarehouseEventType {
+    ORDER_ASSIGNED = 'ORDER_ASSIGNED',
+    ORDER_SHIPPED = 'ORDER_SHIPPED',
+    ORDER_FULFILLED = 'ORDER_FULFILLED',
+    ORDER_DELAYED = 'ORDER_DELAYED',
+    ORDER_CANCELLED = 'ORDER_CANCELLED',
+}
+
+export const WAREHOUSE_EVENT_OCCURRED = 'warehouse.event.occurred';
