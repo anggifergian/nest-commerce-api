@@ -81,10 +81,11 @@ model Warehouse {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  stocks         Stock[]
-  Shipments      OrderShipment[]
-  Addresses      Address[]
-  StockMovements StockMovement[]
+  stocks          Stock[]
+  shipments       OrderShipment[]
+  sddresses       Address[]
+  stockMovements  StockMovement[]
+  warehouseEvents WarehouseEvent[]
 
   @@map("warehouses")
 }
@@ -243,4 +244,25 @@ model OrderPayment {
   Order Order @relation("OrderToPayments", fields: [orderId], references: [id])
 
   @@map("order_payments")
+}
+
+enum WarehouseEventType {
+  ORDER_ASSIGNED
+  ORDER_SHIPPED
+  ORDER_FULFILLED
+  ORDER_DELAYED
+  ORDER_CANCELLED
+}
+
+model WarehouseEvent {
+  id          String             @id @default(uuid()) @db.Uuid
+  warehouseId String             @db.Uuid
+  type        WarehouseEventType
+  referenceId String?
+  metadata    Json?
+  happenedAt  DateTime           @default(now())
+
+  warehouse Warehouse @relation(fields: [warehouseId], references: [id])
+
+  @@map("warehouse_events")
 }
