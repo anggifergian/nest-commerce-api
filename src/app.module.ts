@@ -2,8 +2,9 @@ import { Module } from '@nestjs/common';
 
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { CommonModule } from '@shared/modules/common.module';
 import { BullWorkerModule } from '@shared/modules/worker.module';
+import { CommonModule } from '@shared/modules/common.module';
+import { CronModule } from '@shared/modules/cron.module';
 
 import { UserModule } from '@infrastructure/user/user.module';
 import { AddressModule } from '@infrastructure/address/address.module';
@@ -26,6 +27,7 @@ import { AuthModule } from '@infrastructure/auth/auth.module';
         StockModule,
         StockMovementModule,
         BullWorkerModule,
+        CronModule,
     ],
     controllers: [AppController],
     providers: [AppService],
