@@ -12,7 +12,6 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
-  // directUrl = env("DIRECT_URL")
 }
 
 enum MovementType {
@@ -86,6 +85,7 @@ model Warehouse {
   sddresses       Address[]
   stockMovements  StockMovement[]
   warehouseEvents WarehouseEvent[]
+  orders          Order[]
 
   @@map("warehouses")
 }
@@ -162,13 +162,15 @@ model ProductVariant {
 model Order {
   id          String   @id @default(uuid()) @db.Uuid
   userId      String   @db.Uuid
+  warehouseId String?  @db.Uuid
   orderNumber String   @unique
-  subtotal    Decimal  @db.Decimal(10, 2)
-  totalAmount Decimal  @db.Decimal(10, 2)
+  subtotal    Decimal  @db.Decimal(10, 2) // total of items BEFORE discounts, shipping, voucher, taxes, and fees
+  totalAmount Decimal  @db.Decimal(10, 2) // final amount customer must pay after ALL adjustments
   status      String   @default("PENDING")
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
+  warehouse  Warehouse?      @relation(fields: [warehouseId], references: [id])
   User       User            @relation(fields: [userId], references: [id])
   OrderItems OrderItem[]
   Shipments  OrderShipment[] // 1 order can have multiple shipments
@@ -258,7 +260,7 @@ model WarehouseEvent {
   id          String             @id @default(uuid()) @db.Uuid
   warehouseId String             @db.Uuid
   type        WarehouseEventType
-  referenceId String?
+  orderId     String
   metadata    Json?
   happenedAt  DateTime           @default(now())
 
