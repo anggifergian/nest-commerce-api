@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "orders" ALTER COLUMN "subtotal" SET DATA TYPE DECIMAL(15,2),
+ALTER COLUMN "totalAmount" SET DATA TYPE DECIMAL(15,2);

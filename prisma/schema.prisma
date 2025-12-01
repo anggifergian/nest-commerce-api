@@ -164,14 +164,14 @@ model Order {
   userId      String   @db.Uuid
   warehouseId String?  @db.Uuid
   orderNumber String   @unique
-  subtotal    Decimal  @db.Decimal(10, 2) // total of items BEFORE discounts, shipping, voucher, taxes, and fees
-  totalAmount Decimal  @db.Decimal(10, 2) // final amount customer must pay after ALL adjustments
+  subtotal    Decimal  @db.Decimal(15, 2) // total of items BEFORE discounts, shipping, voucher, taxes, and fees
+  totalAmount Decimal  @db.Decimal(15, 2) // final amount customer must pay after ALL adjustments
   status      String   @default("PENDING")
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
   warehouse  Warehouse?      @relation(fields: [warehouseId], references: [id])
-  User       User            @relation(fields: [userId], references: [id])
+  user       User            @relation(fields: [userId], references: [id])
   OrderItems OrderItem[]
   Shipments  OrderShipment[] // 1 order can have multiple shipments
   Payments   OrderPayment[]  @relation("OrderToPayments")
@@ -186,9 +186,9 @@ model OrderItem {
   productVariantId String  @db.Uuid
   orderShipmentId  String? @db.Uuid // “Which order_items are included in which order_shipment?”
   quantity         Int
-  basePrice        Decimal @db.Decimal(10, 2) // productVariant price
-  finalPrice       Decimal @db.Decimal(10, 2) // basePrice - promo (for future development)
-  subtotal         Decimal @db.Decimal(10, 2) // quantity * finalPrice
+  basePrice        Decimal @db.Decimal(15, 2) // productVariant price
+  finalPrice       Decimal @db.Decimal(15, 2) // basePrice - promo (for future development)
+  subtotal         Decimal @db.Decimal(15, 2) // quantity * finalPrice
 
   Order          Order          @relation(fields: [orderId], references: [id])
   ProductVariant ProductVariant @relation(fields: [productVariantId], references: [id])
