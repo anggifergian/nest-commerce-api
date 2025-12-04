@@ -1,11 +1,11 @@
 import { BadRequestException } from '@nestjs/common';
-import { Prisma, Stock } from 'generated/prisma/client';
+import { Prisma } from 'generated/prisma/client';
 import { IStockUpdateStrategy } from '../interfaces/stock-update-strategy.type';
 
 export class StockReserveStrategy implements IStockUpdateStrategy {
     async execute(
         tx: Prisma.TransactionClient,
-        stock: Stock,
+        stock: { id: string; availableQuantity: number },
         inputQuantity: number,
     ): Promise<void> {
         if (inputQuantity > stock.availableQuantity)
