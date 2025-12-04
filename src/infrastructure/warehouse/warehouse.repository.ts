@@ -55,4 +55,44 @@ export class WarehouseRepository {
             take: limit,
         });
     }
+
+    findByProductVariantIds(productVariantIds: string[]) {
+        const minStock = 0;
+
+        return this.prisma.warehouse.findMany({
+            where: {
+                stocks: {
+                    some: {
+                        productVariantId: {
+                            in: productVariantIds,
+                        },
+                        availableQuantity: {
+                            gt: minStock,
+                        },
+                    },
+                },
+                isActive: true, // Optional: only get active warehouses
+            },
+            select: {
+                id: true,
+                name: true,
+                stocks: {
+                    where: {
+                        productVariantId: {
+                            in: productVariantIds,
+                        },
+                        availableQuantity: {
+                            gt: minStock,
+                        },
+                    },
+                    select: {
+                        id: true,
+                        productVariantId: true,
+                        availableQuantity: true,
+                        reservedQuantity: true,
+                    },
+                },
+            },
+        });
+    }
 }
