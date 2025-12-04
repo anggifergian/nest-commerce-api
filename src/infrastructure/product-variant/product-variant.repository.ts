@@ -26,7 +26,17 @@ export class ProductVariantRepository {
 
     findById(id: string, tx?: Prisma.TransactionClient) {
         const db = tx ?? this.prisma;
-        return db.productVariant.findUnique({ where: { id } });
+        return db.productVariant.findUnique({
+            where: { id },
+            select: {
+                id: true,
+                sku: true,
+                name: true,
+                price: true,
+                weight: true,
+                productId: true,
+            },
+        });
     }
 
     findByIdForOrder(id: string, tx?: Prisma.TransactionClient) {
@@ -47,6 +57,14 @@ export class ProductVariantRepository {
     findBySku(sku: string, tx?: Prisma.TransactionClient) {
         const db = tx ?? this.prisma;
         return db.productVariant.findUnique({ where: { sku } });
+    }
+
+    findBySkuForOrder(sku: string, tx?: Prisma.TransactionClient) {
+        const db = tx ?? this.prisma;
+        return db.productVariant.findUnique({
+            where: { sku },
+            select: { id: true, sku: true, weight: true, price: true },
+        });
     }
 
     findAll(query: QueryProductVariantDto) {
