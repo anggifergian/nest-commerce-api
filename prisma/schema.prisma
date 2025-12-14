@@ -190,60 +190,84 @@ model OrderItem {
   finalPrice       Decimal @db.Decimal(15, 2) // basePrice - promo (for future development)
   subtotal         Decimal @db.Decimal(15, 2) // quantity * finalPrice
 
-  Order          Order          @relation(fields: [orderId], references: [id])
-  ProductVariant ProductVariant @relation(fields: [productVariantId], references: [id])
-  OrderShipment  OrderShipment? @relation(fields: [orderShipmentId], references: [id])
+  order    Order          @relation(fields: [orderId], references: [id])
+  variant  ProductVariant @relation(fields: [productVariantId], references: [id])
+  shipping OrderShipment? @relation(fields: [orderShipmentId], references: [id])
 
   @@index([orderId])
   @@index([productVariantId])
   @@map("order_items")
 }
 
+enum OrderShipmentStatus {
+  PENDING // payment created, waiting for warehouse
+  FULFILLING // warehouse confirmed: picking/packing in progress
+  READY_TO_SHIP // warehouse completed: package ready for carrier
+  PICKED_UP // courier picked up the parcel
+  IN_TRANSIT // parcel is on the way
+  OUT_OF_DELIVERY // courier is delivering to customer
+  DELIVERED // package delivered successfully
+  FAILED // delivery failed (from webhook)
+  CANCELLED // order cancelled before carrier pickup
+}
+
 model OrderShipment {
-  id              String    @id @default(uuid()) @db.Uuid
-  orderId         String    @db.Uuid
-  warehouseId     String    @db.Uuid
-  originAddressId String    @db.Uuid
-  destinationId   String    @db.Uuid
-  createdBy       String    @db.Uuid
+  id              String              @id @default(uuid()) @db.Uuid
+  orderId         String              @db.Uuid
+  warehouseId     String              @db.Uuid
+  originAddressId String              @db.Uuid
+  destinationId   String              @db.Uuid
+  createdBy       String              @db.Uuid
   courier         String
   serviceType     String // "regular" | "sameday"
-  status          String    @default("PENDING")
+  status          OrderShipmentStatus @default(PENDING)
   trackingNo      String?
-  rate            Decimal?  @db.Decimal(10, 2)
+  rate            Decimal?            @db.Decimal(10, 2)
   estimatedDate   DateTime?
   shippedAt       DateTime?
   deliveredAt     DateTime?
   notes           String?
-  createdAt       DateTime  @default(now())
-  updatedAt       DateTime  @updatedAt
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
 
-  Order         Order       @relation(fields: [orderId], references: [id])
-  Warehouse     Warehouse   @relation(fields: [warehouseId], references: [id])
-  OriginAddress Address     @relation("OriginAddress", fields: [originAddressId], references: [id])
-  Destination   Address     @relation("DestinationAddress", fields: [destinationId], references: [id])
-  User          User        @relation("ShippingAssignee", fields: [createdBy], references: [id])
-  OrderItems    OrderItem[]
+  order       Order       @relation(fields: [orderId], references: [id])
+  warehouse   Warehouse   @relation(fields: [warehouseId], references: [id])
+  origin      Address     @relation("OriginAddress", fields: [originAddressId], references: [id])
+  destination Address     @relation("DestinationAddress", fields: [destinationId], references: [id])
+  user        User        @relation("ShippingAssignee", fields: [createdBy], references: [id])
+  items       OrderItem[]
 
   @@index([orderId])
   @@index([warehouseId])
   @@map("order_shipments")
 }
 
+enum OrderPaymentStatus {
+  PENDING // waiting for customer to pay
+  AWAITING_CONFIRMATION // payment initiated, verifying
+  AUTHORIZED // funds reserved, not captured (Debit/Credit card)
+  CAPTURED
+  FAILED // payment failed
+  EXPIRED // payment window expired
+  CANCELLED // payment cancelled
+  REFUNDED // full payment refunded
+  PARTIALLY_REFUNDED
+}
+
 model OrderPayment {
-  id         String   @id @default(uuid()) @db.Uuid
-  orderId    String   @db.Uuid
+  id         String             @id @default(uuid()) @db.Uuid
+  orderId    String             @db.Uuid
   type       String //Refunds or partial pay (PAYMENT, REFUND, ADJUSTMENT)
   gateway    String
   method     String
-  status     String   @default("PENDING")
-  amount     Decimal? @db.Decimal(10, 2)
+  status     OrderPaymentStatus
+  amount     Decimal?           @db.Decimal(10, 2)
   externalId String?
   notes      String?
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  createdAt  DateTime           @default(now())
+  updatedAt  DateTime           @updatedAt
 
-  Order Order @relation("OrderToPayments", fields: [orderId], references: [id])
+  order Order @relation("OrderToPayments", fields: [orderId], references: [id])
 
   @@map("order_payments")
 }
