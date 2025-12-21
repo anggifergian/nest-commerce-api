@@ -5,25 +5,20 @@ import {
 } from '@nestjs/common';
 
 import { UpdateProductVariantDto } from '@application/product-variant/dto/update-product-variant.dto';
-import { IApiResponse } from '@customTypes/common/api-response.interface';
 import { IUseCase } from '@customTypes/common/use-case.interface';
 import { PrismaService } from '@shared/db/prisma.service';
-
 import { ProductVariantRepository } from '@infrastructure/product-variant/product-variant.repository';
 
 @Injectable()
 export class UpdateProductVariantUseCase
-    implements
-        IUseCase<UpdateProductVariantDto & { id: string }, IApiResponse<any>>
+    implements IUseCase<UpdateProductVariantDto & { id: string }, any>
 {
     constructor(
         private prisma: PrismaService,
         private productVariantRepo: ProductVariantRepository,
     ) {}
 
-    execute(
-        input: UpdateProductVariantDto & { id: string },
-    ): Promise<IApiResponse<any>> {
+    execute(input: UpdateProductVariantDto & { id: string }): Promise<any> {
         return this.prisma.$transaction(async (tx) => {
             const { id, ...rest } = input;
 
@@ -46,10 +41,7 @@ export class UpdateProductVariantUseCase
 
             await this.productVariantRepo.update(id, rest, tx);
 
-            return {
-                message: 'Update product variant success',
-                data: { sku: rest.sku },
-            };
+            return { sku: rest.sku };
         });
     }
 }

@@ -17,11 +17,10 @@ import { ProductVariantRepository } from '@infrastructure/product-variant/produc
 import { StockMovementRepository } from '@infrastructure/stock-movement/stock-movement.repository';
 import { StockRepository } from '@infrastructure/stock/stock.repository';
 import { WarehouseRepository } from '@infrastructure/warehouse/warehouse.repository';
-import { IApiResponse } from '@customTypes/common/api-response.interface';
 
 @Injectable()
 export class CreateStockUseCase
-    implements IUseCase<CreateStockDto & { userId: string }, IApiResponse<any>>
+    implements IUseCase<CreateStockDto & { userId: string }, any>
 {
     constructor(
         private prisma: PrismaService, // Use case should not know about Prisma.
@@ -87,10 +86,7 @@ export class CreateStockUseCase
                 console.log('Success record stock movement...');
             }
 
-            return {
-                message: 'Create stock success',
-                data: { stock: stock.id },
-            };
+            return { stock: stock.id };
         });
     }
 }

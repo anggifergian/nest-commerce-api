@@ -2,7 +2,6 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 
 import { UpdateStockDto } from '@application/stock/dto/update-stock.dto';
 import { StockMovementDtoFactory } from '@application/stock-movement/factories/stock-movement.factory';
-import { IApiResponse } from '@customTypes/common/api-response.interface';
 import { IUseCase } from '@customTypes/common/use-case.interface';
 import { PrismaService } from '@shared/db/prisma.service';
 
@@ -12,11 +11,7 @@ import { StockRepository } from '@infrastructure/stock/stock.repository';
 
 @Injectable()
 export class UpdateStockUseCase
-    implements
-        IUseCase<
-            UpdateStockDto & { id: string; userId: string },
-            IApiResponse<any>
-        >
+    implements IUseCase<UpdateStockDto & { id: string; userId: string }, any>
 {
     constructor(
         private prisma: PrismaService,
@@ -46,9 +41,7 @@ export class UpdateStockUseCase
 
             await this.stockMovementRepo.record(data.type, payload);
 
-            return {
-                data: { stock: stock.id },
-            };
+            return { stock: stock.id };
         });
     }
 }

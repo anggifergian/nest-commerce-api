@@ -1,5 +1,7 @@
 import { Module } from '@nestjs/common';
+import { APP_INTERCEPTOR } from '@nestjs/core';
 
+import { ResponseInterceptor } from '@shared/utils/response.interceptor';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { BullWorkerModule } from '@shared/modules/worker.module';
@@ -30,6 +32,9 @@ import { AuthModule } from '@infrastructure/auth/auth.module';
         CronModule,
     ],
     controllers: [AppController],
-    providers: [AppService],
+    providers: [
+        AppService,
+        { provide: APP_INTERCEPTOR, useClass: ResponseInterceptor },
+    ],
 })
 export class AppModule {}

@@ -4,23 +4,19 @@ import {
     NotFoundException,
 } from '@nestjs/common';
 
-import { IApiResponse } from '@customTypes/common/api-response.interface';
 import { IUseCase } from '@customTypes/common/use-case.interface';
 import { PrismaService } from '@shared/db/prisma.service';
 import { CreateAddressDto } from '../dto/create-address.dto';
-
 import { AddressRepository } from '@infrastructure/address/address.repository';
 
 @Injectable()
-export class CreateAddressUseCase
-    implements IUseCase<CreateAddressDto, IApiResponse<any>>
-{
+export class CreateAddressUseCase implements IUseCase<CreateAddressDto, any> {
     constructor(
         private prisma: PrismaService,
         private addressRepo: AddressRepository,
     ) {}
 
-    execute(input: CreateAddressDto): Promise<IApiResponse<any>> {
+    execute(input: CreateAddressDto): Promise<any> {
         return this.prisma.$transaction(async (tx) => {
             if (input.userId && input.warehouseId)
                 throw new BadRequestException(
@@ -52,10 +48,7 @@ export class CreateAddressUseCase
             const address = await this.addressRepo.create(input, tx);
 
             return {
-                message: 'Create address success.',
-                data: {
-                    address: address.id,
-                },
+                address: address.id,
             };
         });
     }

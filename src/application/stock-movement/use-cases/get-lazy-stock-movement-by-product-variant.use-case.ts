@@ -1,18 +1,13 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 
 import { QueryDetailStockMovementDto } from '@application/stock-movement/dto/query-detail-stock-movement.dto';
-import { IApiResponse } from '@customTypes/common/api-response.interface';
 import { IUseCase } from '@customTypes/common/use-case.interface';
 import { ProductVariantRepository } from '@infrastructure/product-variant/product-variant.repository';
 import { StockMovementRepository } from '@infrastructure/stock-movement/stock-movement.repository';
 
 @Injectable()
 export class GetStockMovementByProductVariantUseCase
-    implements
-        IUseCase<
-            QueryDetailStockMovementDto & { id: string },
-            IApiResponse<any>
-        >
+    implements IUseCase<QueryDetailStockMovementDto & { id: string }, any>
 {
     constructor(
         private productVariantRepo: ProductVariantRepository,
@@ -21,7 +16,7 @@ export class GetStockMovementByProductVariantUseCase
 
     async execute(
         input: QueryDetailStockMovementDto & { id: string },
-    ): Promise<IApiResponse<any>> {
+    ): Promise<any> {
         const { id: productVariantId, ...query } = input;
 
         const exist = await this.productVariantRepo.findById(productVariantId);
@@ -32,8 +27,6 @@ export class GetStockMovementByProductVariantUseCase
             query,
         );
 
-        return {
-            data: result,
-        };
+        return result;
     }
 }
