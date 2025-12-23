@@ -8,6 +8,7 @@ import { map, Observable } from 'rxjs';
 
 export interface IApiResponse<T> {
     data: T;
+    meta?: unknown;
     message?: string;
 }
 
@@ -19,8 +20,23 @@ export class ResponseInterceptor<T>
         _: ExecutionContext,
         next: CallHandler<T>,
     ): Observable<IApiResponse<T>> {
-        return next
-            .handle()
-            .pipe(map((data: T) => ({ data, message: 'success' })));
+        return next.handle().pipe(
+            map((result: T | { data: T; meta: unknown }) => {
+                if (
+                    result &&
+                    typeof result === 'object' &&
+                    'data' in result &&
+                    'meta' in result
+                ) {
+                    return {
+                        message: 'success',
+                        data: result.data,
+                        meta: result.meta,
+                    };
+                }
+
+                return { message: 'success', data: result };
+            }),
+        );
     }
 }
