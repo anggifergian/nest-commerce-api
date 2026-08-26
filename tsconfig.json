@@ -1,5 +1,6 @@
 {
     "compilerOptions": {
+        "moduleResolution": "node",
         "module": "commonjs",
         "declaration": true,
         "removeComments": true,
@@ -24,6 +25,8 @@
             "@infrastructure/*": ["src/infrastructure/*"],
             "@domain/*": ["src/domain/*"],
             "@application/*": ["src/application/*"],
+            "@presentation/*": ["src/presentation/*"],
+            "@catalog/*": ["src/catalog/*"],
         }
     }
 }
