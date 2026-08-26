@@ -13,6 +13,7 @@ export default async function DevelopmentSeed() {
     await prisma.address.deleteMany();
     await prisma.productVariant.deleteMany();
     await prisma.product.deleteMany();
+    await prisma.category.deleteMany();
     await prisma.warehouse.deleteMany();
     await prisma.user.deleteMany();
 
@@ -76,13 +77,18 @@ export default async function DevelopmentSeed() {
         ],
     });
 
-    // [3] Product & Variant
+    // [3] Category
+    const categorySmartphone = await prisma.category.create({
+        data: { name: 'Smartphone', slug: 'smartphone' },
+    });
+
+    // [4] Product & Variant
     const product1 = await prisma.product.create({
         include: { variants: true },
         data: {
             name: 'Iphone 17',
             description: 'Magichromatic',
-            category: 'Smartphone',
+            categoryId: categorySmartphone.id,
             variants: {
                 create: [
                     {
@@ -91,10 +97,6 @@ export default async function DevelopmentSeed() {
                         price: 15499000,
                         uom: 'unit',
                         weight: 2500,
-                        attributes: {
-                            storage: '256GB',
-                            color: 'Lavender',
-                        },
                     },
                     {
                         sku: 'SMPIP17256SG',
@@ -102,10 +104,6 @@ export default async function DevelopmentSeed() {
                         price: 15499000,
                         uom: 'unit',
                         weight: 2500,
-                        attributes: {
-                            storage: '256GB',
-                            color: 'Sage',
-                        },
                     },
                     {
                         sku: 'SMPIP17256MB',
@@ -113,10 +111,6 @@ export default async function DevelopmentSeed() {
                         price: 15499000,
                         uom: 'unit',
                         weight: 2500,
-                        attributes: {
-                            storage: '256GB',
-                            color: 'Mist Blue',
-                        },
                     },
                     {
                         sku: 'SMPIP17512LV',
@@ -124,10 +118,6 @@ export default async function DevelopmentSeed() {
                         price: 17499000,
                         uom: 'unit',
                         weight: 2500,
-                        attributes: {
-                            storage: '512GB',
-                            color: 'Lavender',
-                        },
                     },
                     {
                         sku: 'SMPIP17512SG',
@@ -135,10 +125,6 @@ export default async function DevelopmentSeed() {
                         price: 17499000,
                         uom: 'unit',
                         weight: 2500,
-                        attributes: {
-                            storage: '512GB',
-                            color: 'Sage',
-                        },
                     },
                     {
                         sku: 'SMPIP17512MB',
@@ -146,10 +132,6 @@ export default async function DevelopmentSeed() {
                         price: 17499000,
                         uom: 'unit',
                         weight: 2500,
-                        attributes: {
-                            storage: '512GB',
-                            color: 'Mist Blue',
-                        },
                     },
                 ],
             },
@@ -161,7 +143,7 @@ export default async function DevelopmentSeed() {
         data: {
             name: 'Iphone Air',
             description: 'The thinnest iPhone ever.',
-            category: 'Smartphone',
+            categoryId: categorySmartphone.id,
             variants: {
                 create: [
                     {
@@ -170,10 +152,6 @@ export default async function DevelopmentSeed() {
                         price: 20249000,
                         uom: 'unit',
                         weight: 2250,
-                        attributes: {
-                            storage: '256GB',
-                            color: 'Sky Blue',
-                        },
                     },
                     {
                         sku: 'SMPIPAIR256SA',
@@ -181,10 +159,6 @@ export default async function DevelopmentSeed() {
                         price: 20249000,
                         uom: 'unit',
                         weight: 2250,
-                        attributes: {
-                            storage: '256GB',
-                            color: 'Space Black',
-                        },
                     },
                     {
                         sku: 'SMPIPAIR256CW',
@@ -192,10 +166,6 @@ export default async function DevelopmentSeed() {
                         price: 20249000,
                         uom: 'unit',
                         weight: 2250,
-                        attributes: {
-                            storage: '256GB',
-                            color: 'Cloud White',
-                        },
                     },
                     {
                         sku: 'SMPIPAIR512SB',
@@ -203,10 +173,6 @@ export default async function DevelopmentSeed() {
                         price: 24499000,
                         uom: 'unit',
                         weight: 2250,
-                        attributes: {
-                            storage: '512GB',
-                            color: 'Sky Blue',
-                        },
                     },
                     {
                         sku: 'SMPIPAIR512SA',
@@ -214,10 +180,6 @@ export default async function DevelopmentSeed() {
                         price: 24499000,
                         uom: 'unit',
                         weight: 2250,
-                        attributes: {
-                            storage: '512GB',
-                            color: 'Space Black',
-                        },
                     },
                     {
                         sku: 'SMPIPAIR512CW',
@@ -225,17 +187,13 @@ export default async function DevelopmentSeed() {
                         price: 24499000,
                         uom: 'unit',
                         weight: 2250,
-                        attributes: {
-                            storage: '512GB',
-                            color: 'Cloud White',
-                        },
                     },
                 ],
             },
         },
     });
 
-    console.log(`Created products and variants`);
+    console.log(`Created categories, products and variants`);
 
     // [4] Stock & Stock Movement
     const allVariants = [...product1.variants, ...product2.variants];
