@@ -1,9 +1,4 @@
-import {
-    CallHandler,
-    ExecutionContext,
-    Injectable,
-    NestInterceptor,
-} from '@nestjs/common';
+import { CallHandler, ExecutionContext, Injectable, NestInterceptor } from '@nestjs/common';
 import { map, Observable } from 'rxjs';
 
 export interface IApiResponse<T> {
@@ -13,21 +8,11 @@ export interface IApiResponse<T> {
 }
 
 @Injectable()
-export class ResponseInterceptor<T>
-    implements NestInterceptor<T, IApiResponse<T>>
-{
-    intercept(
-        _: ExecutionContext,
-        next: CallHandler<T>,
-    ): Observable<IApiResponse<T>> {
+export class ResponseInterceptor<T> implements NestInterceptor<T, IApiResponse<T>> {
+    intercept(_: ExecutionContext, next: CallHandler<T>): Observable<IApiResponse<T>> {
         return next.handle().pipe(
             map((result: T | { data: T; meta: unknown }) => {
-                if (
-                    result &&
-                    typeof result === 'object' &&
-                    'data' in result &&
-                    'meta' in result
-                ) {
+                if (result && typeof result === 'object' && 'data' in result && 'meta' in result) {
                     return {
                         message: 'success',
                         data: result.data,

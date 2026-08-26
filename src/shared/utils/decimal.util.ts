@@ -2,14 +2,11 @@ import { Decimal } from 'decimal.js/decimal';
 
 export class DecimalUtil {
     static toDecimal(value: Decimal.Value, defaultValue = '0') {
-        return new Decimal(value || defaultValue);
+        return new Decimal(value ? value.toString() : defaultValue);
     }
 
     static sum(...values: Decimal[]) {
-        return values.reduce(
-            (acc, val) => acc.plus(this.toDecimal(val)),
-            new Decimal(0),
-        );
+        return values.reduce((acc, val) => acc.plus(this.toDecimal(val)), new Decimal(0));
     }
 
     static subtract(a: Decimal.Value, b: Decimal.Value) {
@@ -17,10 +14,7 @@ export class DecimalUtil {
     }
 
     static multiply(...values: Decimal[]) {
-        return values.reduce(
-            (acc: Decimal, val) => acc.mul(this.toDecimal(val)),
-            new Decimal(1),
-        );
+        return values.reduce((acc: Decimal, val) => acc.mul(this.toDecimal(val)), new Decimal(1));
     }
 
     static divide(a: Decimal.Value, b: Decimal.Value) {
