@@ -8,13 +8,7 @@ import { CreateAddressUseCase } from '@application/address/use-cases/create-addr
 import { UpdateAddressUseCase } from '@application/address/use-cases/update-address.use-case';
 
 @Module({
-    providers: [
-        AddressRepository,
-
-        GetLazyAddressUseCase,
-        CreateAddressUseCase,
-        UpdateAddressUseCase,
-    ],
+    providers: [AddressRepository, GetLazyAddressUseCase, CreateAddressUseCase, UpdateAddressUseCase],
     controllers: [AddressController],
 })
 export class AddressModule {}

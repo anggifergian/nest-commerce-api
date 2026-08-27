@@ -1,14 +1,4 @@
-import {
-    Body,
-    Controller,
-    Get,
-    Param,
-    ParseUUIDPipe,
-    Patch,
-    Post,
-    Query,
-    UseGuards,
-} from '@nestjs/common';
+import { Body, Controller, Get, Param, ParseUUIDPipe, Patch, Post, Query, UseGuards } from '@nestjs/common';
 
 import { PassportJwtGuard } from '@infrastructure/auth/guards/passport-jwt.guard';
 
@@ -40,10 +30,7 @@ export class AddressController {
     }
 
     @Patch(':id')
-    update(
-        @Param('id', new ParseUUIDPipe()) id: string,
-        @Body() body: UpdateAddressDto,
-    ) {
+    update(@Param('id', new ParseUUIDPipe()) id: string, @Body() body: UpdateAddressDto) {
         return this.updateAddressUseCase.execute({ ...body, id });
     }
 }

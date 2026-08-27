@@ -6,9 +6,7 @@ import { UpdateAddressDto } from '../dto/update-address.dto';
 import { AddressRepository } from '@infrastructure/address/address.repository';
 
 @Injectable()
-export class UpdateAddressUseCase
-    implements IUseCase<UpdateAddressDto & { id: string }, any>
-{
+export class UpdateAddressUseCase implements IUseCase<UpdateAddressDto & { id: string }, any> {
     constructor(
         private prisma: PrismaService,
         private addressRepo: AddressRepository,

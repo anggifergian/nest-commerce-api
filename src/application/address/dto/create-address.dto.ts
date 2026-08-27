@@ -1,32 +1,25 @@
-import {
-    IsBoolean,
-    IsNotEmpty,
-    IsOptional,
-    IsString,
-    IsUUID,
-    MaxLength,
-} from 'class-validator';
+import { IsBoolean, IsNotEmpty, IsOptional, IsString, IsUUID, MaxLength } from 'class-validator';
 
 export class CreateAddressDto {
     @IsNotEmpty()
     @IsString()
     @MaxLength(255)
-    province: string;
+    province!: string;
 
     @IsNotEmpty()
     @IsString()
     @MaxLength(255)
-    city: string;
+    city!: string;
 
     @IsNotEmpty()
     @IsString()
     @MaxLength(255)
-    district: string;
+    district!: string;
 
     @IsNotEmpty()
     @IsString()
     @MaxLength(20)
-    postalCode: string;
+    postalCode!: string;
 
     @IsOptional()
     @IsString()
