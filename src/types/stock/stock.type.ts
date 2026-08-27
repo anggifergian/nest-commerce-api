@@ -26,5 +26,4 @@ export const MovementReferenceType = {
 } as const;
 
 // export type MovementType = (typeof MovementType)[keyof typeof MovementType];
-export type MovementReferenceType =
-    (typeof MovementReferenceType)[keyof typeof MovementReferenceType];
+export type MovementReferenceType = (typeof MovementReferenceType)[keyof typeof MovementReferenceType];
