@@ -1,4 +1,4 @@
-import { WarehouseEventType } from 'generated/prisma/enums';
+import { WarehouseEventType } from '@customTypes/common/order-event.type';
 
 export class QueryWarehouseEventByTypeDto {
     startDate: Date;

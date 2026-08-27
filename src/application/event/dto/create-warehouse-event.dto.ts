@@ -1,22 +1,16 @@
 import { WarehouseEventType } from '@customTypes/common/order-event.type';
-import {
-    IsEnum,
-    IsObject,
-    IsOptional,
-    IsString,
-    IsUUID,
-} from 'class-validator';
+import { IsEnum, IsNotEmpty, IsObject, IsOptional, IsString, IsUUID } from 'class-validator';
 
 export class CreateWarehouseEventDto {
     @IsUUID()
-    warehouseId: string;
+    warehouseId!: string;
 
     @IsEnum(WarehouseEventType)
-    type: WarehouseEventType;
+    type!: WarehouseEventType;
 
-    @IsOptional()
+    @IsNotEmpty()
     @IsString()
-    referenceId?: string;
+    orderId!: string;
 
     @IsOptional()
     @IsObject()
