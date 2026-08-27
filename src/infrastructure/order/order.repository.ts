@@ -4,6 +4,7 @@ import { Decimal } from 'decimal.js/decimal';
 import { Prisma } from 'generated/prisma/client';
 
 import { PrismaService } from '@shared/db/prisma.service';
+import { OrderStatus } from '@customTypes/order/order-status.type';
 
 @Injectable()
 export class OrderRepository {
@@ -25,20 +26,64 @@ export class OrderRepository {
                 subtotal: data.subtotal.toString(),
                 totalAmount: data.totalAmount.toString(),
                 userId: data.userId,
-                status: 'WAITING_PAYMENT',
+                status: OrderStatus.PENDING_PAYMENT,
             },
         });
     }
 
-    updateStatus(data: { orderNo: string; status: string }) {
-        return this.prisma.order.update({
-            where: { orderNumber: data.orderNo },
-            data: { status: data.status },
+    private updateStatus(data: { orderId: string }, status: OrderStatus, tx: Prisma.TransactionClient) {
+        return tx.order.update({
+            where: { id: data.orderId },
+            data: { status },
         });
     }
 
-    findById(id: string) {
-        return this.prisma.order.findUnique({ where: { id } });
+    markPaid(orderId: string, tx: Prisma.TransactionClient) {
+        const status = OrderStatus.PAID;
+        return this.updateStatus({ orderId }, status, tx);
+    }
+
+    markFailed(orderId: string, tx: Prisma.TransactionClient) {
+        const status = OrderStatus.PAYMENT_FAILED;
+        return this.updateStatus({ orderId }, status, tx);
+    }
+
+    markExpired(orderId: string, tx: Prisma.TransactionClient) {
+        const status = OrderStatus.PAYMENT_EXPIRED;
+        return this.updateStatus({ orderId }, status, tx);
+    }
+
+    findOrderDetail(id: string) {
+        return this.prisma.order.findUnique({
+            where: { id },
+            select: {
+                id: true,
+                orderNumber: true,
+                status: true,
+                subtotal: true,
+                totalAmount: true,
+                items: {
+                    select: {
+                        id: true,
+                        quantity: true,
+                        basePrice: true,
+                        finalPrice: true,
+                        subtotal: true,
+                        variant: {
+                            select: {
+                                id: true,
+                                productId: true,
+                                sku: true,
+                                name: true,
+                                uom: true,
+                            },
+                        },
+                    },
+                },
+                createdAt: true,
+                updatedAt: true,
+            },
+        });
     }
 
     findByOrderNo(orderNumber: string) {
@@ -73,6 +118,7 @@ export class OrderRepository {
                         code: true,
                     },
                 },
+                createdAt: true,
                 updatedAt: true,
             },
         });

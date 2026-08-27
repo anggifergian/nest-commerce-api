@@ -1,16 +1,14 @@
-import { Decimal } from '@prisma/client/runtime/index-browser';
-import { DecimalUtil } from '@shared/utils/decimal.util';
+import { Prisma } from 'generated/prisma/client';
+import { Decimal } from 'decimal.js/decimal';
 
 export class OrderCalculationService {
-    calculate(data: Array<{ quantity: number; price: Decimal; id: string }>) {
-        let grandtotal = DecimalUtil.toDecimal(0);
+    calculate(data: Array<{ quantity: number; price: Prisma.Decimal; id: string }>) {
+        const grandtotal = new Decimal(0);
 
         const items = data.map((item) => {
-            const basePrice = DecimalUtil.toDecimal(item.price);
-            const orderQty = DecimalUtil.toDecimal(item.quantity);
-            const subtotal = DecimalUtil.multiply(basePrice, orderQty);
+            const subtotal = item.price.mul(item.quantity);
 
-            grandtotal = DecimalUtil.sum(grandtotal, subtotal);
+            grandtotal.plus(subtotal);
 
             return { ...item, subtotal };
         });

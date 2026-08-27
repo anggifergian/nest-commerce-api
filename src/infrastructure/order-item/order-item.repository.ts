@@ -1,5 +1,6 @@
+import { Decimal } from '@customTypes/common/decimal.type';
 import { Injectable } from '@nestjs/common';
-import { Decimal } from '@prisma/client/runtime/library';
+
 import { PrismaService } from '@shared/db/prisma.service';
 import { Prisma } from 'generated/prisma/client';
 
@@ -14,12 +15,11 @@ export class OrderItemRepository {
             quantity: number;
             basePrice: Decimal;
             finalPrice: Decimal;
-            subtotal: string;
+            subtotal: Decimal;
         }[],
-        tx?: Prisma.TransactionClient,
+        tx: Prisma.TransactionClient,
     ) {
-        const db = tx ?? this.prisma;
-        return db.orderItem.createMany({ data });
+        return tx.orderItem.createMany({ data });
     }
 
     findAllByOrder(orderId: string) {
