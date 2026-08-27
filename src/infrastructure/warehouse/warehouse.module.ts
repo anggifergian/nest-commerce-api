@@ -2,20 +2,27 @@ import { Module } from '@nestjs/common';
 
 import { WarehouseController } from './warehouse.controller';
 import { WarehouseRepository } from './warehouse.repository';
-import { StockMovementRepository } from '@infrastructure/stock-movement/stock-movement.repository';
+
+import { OrderRepository } from '@infrastructure/order/order.repository';
 
 import { CreateWarehouseUseCase } from '@application/warehouse/use-cases/create-warehouse.use-case';
 import { GetLazyWarehouseUseCase } from '@application/warehouse/use-cases/get-lazy-warehouse.use-case';
-import { GetStockMovementByWarehouseUseCase } from '@application/stock-movement/use-cases/get-lazy-stock-movement-by-warehouse.use-case';
+
+import { GetLazyOrderUseCase } from '@application/order/use-cases/get-lazy-order.use-case';
+import { WarehouseEventSubscriber } from '@application/event/subscribers/warehouse-event.subscriber';
+import { WarehouseEventRepository } from './warehouse-event.repository';
 
 @Module({
     providers: [
+        OrderRepository,
         WarehouseRepository,
-        StockMovementRepository,
+        WarehouseEventRepository,
 
         CreateWarehouseUseCase,
         GetLazyWarehouseUseCase,
-        GetStockMovementByWarehouseUseCase,
+        GetLazyOrderUseCase,
+
+        WarehouseEventSubscriber,
     ],
     controllers: [WarehouseController],
 })

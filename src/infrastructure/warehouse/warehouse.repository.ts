@@ -56,6 +56,21 @@ export class WarehouseRepository {
         });
     }
 
+    findAllByProductVariantId(productVariantId: string) {
+        return this.prisma.warehouse.findMany({
+            select: {
+                id: true,
+                code: true,
+                name: true,
+                stocks: {
+                    where: {
+                        productVariantId,
+                    },
+                },
+            },
+        });
+    }
+
     findByProductVariantIds(productVariantIds: string[]) {
         const minStock = 0;
 

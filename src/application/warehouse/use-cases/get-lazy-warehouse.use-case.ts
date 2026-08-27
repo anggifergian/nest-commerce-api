@@ -6,9 +6,7 @@ import { IUseCase } from '@customTypes/common/use-case.interface';
 import { WarehouseRepository } from '@infrastructure/warehouse/warehouse.repository';
 
 @Injectable()
-export class GetLazyWarehouseUseCase
-    implements IUseCase<QueryWarehouseDto, any>
-{
+export class GetLazyWarehouseUseCase implements IUseCase<QueryWarehouseDto, any> {
     constructor(private warehouseRepo: WarehouseRepository) {}
 
     async execute(input: QueryWarehouseDto): Promise<any> {

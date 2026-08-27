@@ -7,9 +7,7 @@ import { PrismaService } from '@shared/db/prisma.service';
 import { WarehouseRepository } from '@infrastructure/warehouse/warehouse.repository';
 
 @Injectable()
-export class CreateWarehouseUseCase
-    implements IUseCase<CreateWarehouseDto, any>
-{
+export class CreateWarehouseUseCase implements IUseCase<CreateWarehouseDto, any> {
     constructor(
         private prisma: PrismaService,
         private warehouseRepo: WarehouseRepository,
@@ -17,13 +15,9 @@ export class CreateWarehouseUseCase
 
     async execute(input: CreateWarehouseDto): Promise<any> {
         return this.prisma.$transaction(async (tx) => {
-            const existing = await this.warehouseRepo.findByCode(
-                input.code,
-                tx,
-            );
+            const existing = await this.warehouseRepo.findByCode(input.code, tx);
 
-            if (existing)
-                throw new BadRequestException('Warehouse already exist.');
+            if (existing) throw new BadRequestException('Warehouse already exist.');
 
             const warehouse = await this.warehouseRepo.create(input, tx);
 

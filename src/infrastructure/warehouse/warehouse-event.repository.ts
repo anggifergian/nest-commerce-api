@@ -6,6 +6,7 @@ import {
     QueryWarehouseEventByTypeDto,
     QueryWarehouseEventByWarehouseDto,
 } from '@application/event/dto/query-warehouse-event.dto';
+import { Prisma } from 'generated/prisma/client';
 
 @Injectable()
 export class WarehouseEventRepository {
@@ -15,6 +16,12 @@ export class WarehouseEventRepository {
         return this.prisma.warehouseEvent.create({
             data,
         });
+    }
+
+    findAllGroupByOrder() {
+        return this.prisma.$queryRaw(
+            Prisma.sql`SELECT * FROM warehouse_events we_assign WHERE we_assign.type = 'ORDER_ASSIGNED'`,
+        );
     }
 
     groupByType(data: QueryWarehouseEventByTypeDto) {
