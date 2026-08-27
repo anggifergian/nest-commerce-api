@@ -19,9 +19,7 @@ async function bootstrap() {
 
     const configService = app.get(ConfigService);
     const allowedOriginsString = configService.get<string>('CORS_ORIGINS');
-    const allowedOrigins = allowedOriginsString
-        ? allowedOriginsString.split(',')
-        : [];
+    const allowedOrigins = allowedOriginsString ? allowedOriginsString.split(',') : [];
 
     app.enableCors({
         origin: allowedOrigins,
