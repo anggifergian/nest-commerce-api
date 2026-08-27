@@ -6,9 +6,7 @@ import { ValidateEmailAndPasswordUseCase } from '@application/auth/use-cases/val
 
 @Injectable()
 export class PassportLocalStrategy extends PassportStrategy(Strategy) {
-    constructor(
-        private validateEmailAndPasswordUseCase: ValidateEmailAndPasswordUseCase,
-    ) {
+    constructor(private validateEmailAndPasswordUseCase: ValidateEmailAndPasswordUseCase) {
         super({
             usernameField: 'email',
             passwordField: 'password',
